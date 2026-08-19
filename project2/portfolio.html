@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arish Arsalan — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#17161c;
+    --bg-raised:#1f1e26;
+    --bg-card:#232229;
+    --line:#33323c;
+    --text:#f2f1ee;
+    --text-dim:#a9a7b3;
+    --text-faint:#6f6d7a;
+    --amber:#e8a33d;
+    --teal:#3da9a0;
+    --pink:#d97ba0;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --font-body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--amber);color:#17161c;}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(23,22,28,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;}
+  .nav-mark{font-family:var(--font-mono);font-size:14px;color:var(--amber);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{font-family:var(--font-mono);font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--amber);}
+  @media (max-width:600px){.nav-links{gap:16px;}.nav-links a{font-size:11px;}}
+
+  /* ---------- HERO (terminal) ---------- */
+  header{padding:90px 0 70px;}
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg-card);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#e8615a;}.dot.y{background:#e8b93d;}.dot.g{background:#3dab6f;}
+  .term-title{margin-left:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-faint);}
+  .term-body{padding:32px 28px 36px;font-family:var(--font-mono);}
+  .term-line{color:var(--text-dim);font-size:13px;margin-bottom:6px;}
+  .term-line .prompt{color:var(--teal);}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(34px,6vw,58px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin:14px 0 10px;
+    color:var(--text);
+  }
+  .title-line{font-family:var(--font-mono);font-size:15px;color:var(--amber);margin-bottom:22px;}
+  .term-desc{color:var(--text-dim);font-size:15px;max-width:520px;font-family:var(--font-body);margin-bottom:26px;}
+  .cursor{display:inline-block;width:9px;height:18px;background:var(--amber);vertical-align:middle;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .contact-row{display:flex;flex-wrap:wrap;gap:20px;}
+  .contact-row a{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);
+    text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;
+    transition:color .2s,border-color .2s;
+  }
+  .contact-row a:hover{color:var(--teal);border-color:var(--teal);}
+
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;color:var(--teal);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"//";color:var(--text-faint);}
+  h2{font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:28px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-text{font-size:16.5px;color:var(--text-dim);max-width:640px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+
+  /* ---------- STACK TRACE (skills) ---------- */
+  .stack-wrap{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 0;
+    font-family:var(--font-mono);
+  }
+  .frame{
+    display:grid;
+    grid-template-columns:70px 130px 1fr;
+    gap:14px;
+    align-items:baseline;
+    padding:14px 24px;
+    border-bottom:1px solid var(--line);
+    transition:background .2s;
+  }
+  .frame:last-child{border-bottom:none;}
+  .frame:hover{background:var(--bg-card);}
+  .frame-idx{color:var(--text-faint);font-size:12px;}
+  .frame-layer{color:var(--amber);font-size:13px;font-weight:600;}
+  .frame-items{color:var(--text-dim);font-size:13px;}
+  .frame-items em{color:var(--text);font-style:normal;}
+  @media (max-width:600px){
+    .frame{grid-template-columns:1fr;gap:4px;}
+    .frame-idx{display:none;}
+  }
+
+  /* ---------- PROJECTS (PR cards) ---------- */
+  .pr-card{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-bottom:16px;
+    transition:border-color .2s, transform .2s;
+  }
+  .pr-card:hover{border-color:var(--teal);transform:translateY(-2px);}
+  .pr-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .pr-badge{
+    font-family:var(--font-mono);font-size:11px;font-weight:600;
+    background:rgba(61,169,160,0.15);color:var(--teal);
+    padding:3px 9px;border-radius:20px;
+  }
+  .pr-title{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .pr-title a{text-decoration:none;color:var(--text);}
+  .pr-title a:hover{color:var(--amber);}
+  .pr-body{color:var(--text-dim);font-size:14.5px;padding-left:2px;}
+  .pr-body li{margin-bottom:4px;list-style:none;position:relative;padding-left:16px;}
+  .pr-body li::before{content:"+";position:absolute;left:0;color:var(--teal);font-family:var(--font-mono);}
+  .pr-link{font-family:var(--font-mono);font-size:12px;color:var(--text-faint);margin-top:10px;display:inline-block;}
+
+  /* ---------- EXPERIENCE (git log) ---------- */
+  .git-log{border-left:2px solid var(--line);margin-left:6px;padding-left:26px;}
+  .commit{position:relative;padding-bottom:26px;}
+  .commit:last-child{padding-bottom:0;}
+  .commit::before{
+    content:"";position:absolute;left:-32px;top:4px;
+    width:11px;height:11px;border-radius:50%;
+    background:var(--amber);border:3px solid var(--bg);
+  }
+  .commit-hash{font-family:var(--font-mono);font-size:12px;color:var(--teal);}
+  .commit-msg{font-family:var(--font-display);font-size:17px;font-weight:600;margin:4px 0 8px;}
+  .commit-body{color:var(--text-dim);font-size:14.5px;}
+  .commit-body li{margin-bottom:4px;list-style:none;padding-left:16px;position:relative;}
+  .commit-body li::before{content:"·";position:absolute;left:0;color:var(--text-faint);}
+  .commit-date{font-family:var(--font-mono);font-size:11.5px;color:var(--text-faint);margin-top:8px;}
+
+  /* ---------- EDUCATION + CERTS ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:640px){.two-col{grid-template-columns:1fr;}}
+  .edu-block h3{font-family:var(--font-display);font-size:17px;margin-bottom:4px;}
+  .edu-block p{color:var(--text-dim);font-size:14px;}
+  .edu-block .yr{font-family:var(--font-mono);color:var(--text-faint);font-size:12.5px;margin-top:6px;}
+
+  .badge-list{display:flex;flex-wrap:wrap;gap:10px;}
+  .badge{
+    font-family:var(--font-mono);font-size:12px;
+    border:1px solid var(--line);border-radius:20px;
+    padding:6px 12px;color:var(--text-dim);
+    display:flex;align-items:center;gap:7px;
+  }
+  .badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 70px;text-align:center;}
+  footer p{font-family:var(--font-mono);font-size:12.5px;color:var(--text-faint);}
+  footer a{color:var(--teal);text-decoration:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor,.pulse{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">arish.dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">log</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap">
+  <div class="terminal">
+    <div class="term-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="term-title">whoami.sh — arish@karachi</span>
+    </div>
+    <div class="term-body">
+      <div class="term-line"><span class="prompt">$</span> whoami</div>
+      <h1>Arish Arsalan</h1>
+      <div class="title-line">full_stack_developer.tsx — React · Next.js · Python · AI</div>
+      <p class="term-desc">3+ years building responsive, scalable web apps end to end — from React/Next.js interfaces down to FastAPI backends, with AI integration layered on top. I care about clean code, fast UIs, and shipping things that work.<span class="cursor"></span></p>
+      <div class="contact-row">
+        <a href="mailto:arish.ent30@gmail.com">arish.ent30@gmail.com</a>
+        <a href="tel:03412072172">0341 2072172</a>
+        <a href="https://linkedin.com/in/arish-arsalan" target="_blank" rel="noopener">linkedin.com/in/arish-arsalan</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">about</div>
+    <h2>Building the whole stack, on purpose</h2>
+    <p class="about-text">
+      I'm a <strong>Full Stack Developer</strong> with <strong>3+ years</strong> of hands-on experience building responsive, scalable web applications. Comfortable across <strong>React.js, Next.js, JavaScript, TypeScript, and Python</strong> — and increasingly focused on weaving <strong>AI</strong> into everyday web products rather than treating it as a bolt-on. I care about UI/UX, clean code, and performance that actually holds up in production.
+    </p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">technical stack</div>
+    <h2>Stack trace</h2>
+    <div class="stack-wrap">
+      <div class="frame">
+        <div class="frame-idx">#0</div>
+        <div class="frame-layer">frontend</div>
+        <div class="frame-items"><em>React.js</em> · <em>Next.js</em> · Tailwind CSS · HTML · CSS</div>
+      </div>
+      <div class="frame">
+        <div class="frame-idx">#1</div>
+        <div class="frame-layer">backend</div>
+        <div class="frame-items"><em>Node.js</em> · <em>FastAPI</em></div>
+      </div>
+      <div class="frame">
+        <div class="frame-idx">#2</div>
+        <div class="frame-layer">languages</div>
+        <div class="frame-items"><em>JavaScript</em> · <em>TypeScript</em> · <em>Python</em></div>
+      </div>
+      <div class="frame">
+        <div class="frame-idx">#3</div>
+        <div class="frame-layer">ai / apis</div>
+        <div class="frame-items">Prompt Engineering · OpenAI API Integration</div>
+      </div>
+      <div class="frame">
+        <div class="frame-idx">#4</div>
+        <div class="frame-layer">tools</div>
+        <div class="frame-items">Git · GitHub · Vercel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">projects</div>
+    <h2>Recent pull requests</h2>
+
+    <div class="pr-card">
+      <div class="pr-top">
+        <span class="pr-badge">merged</span>
+        <span class="pr-title"><a href="https://portfolio-by-arish.vercel.app" target="_blank" rel="noopener">Portfolio Website</a></span>
+      </div>
+      <ul class="pr-body">
+        <li>Built a responsive personal portfolio using Next.js and Tailwind CSS.</li>
+        <li>Modern UI design with optimized performance.</li>
+      </ul>
+      <a class="pr-link" href="https://portfolio-by-arish.vercel.app" target="_blank" rel="noopener">portfolio-by-arish.vercel.app ↗</a>
+    </div>
+
+    <div class="pr-card">
+      <div class="pr-top">
+        <span class="pr-badge">merged</span>
+        <span class="pr-title"><a href="https://hackathon-repo-five.vercel.app" target="_blank" rel="noopener">Hackathon Project</a></span>
+      </div>
+      <ul class="pr-body">
+        <li>Developed a dynamic project with a modern frontend structure.</li>
+        <li>Focused on usability, responsiveness, and clean deployment.</li>
+      </ul>
+      <a class="pr-link" href="https://hackathon-repo-five.vercel.app" target="_blank" rel="noopener">hackathon-repo-five.vercel.app ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">experience</div>
+    <h2>git log --author=arish</h2>
+    <div class="git-log">
+      <div class="commit">
+        <div class="commit-hash">commit a1e4f2c</div>
+        <div class="commit-msg">Self-Practice & Freelance Development</div>
+        <ul class="commit-body">
+          <li>Built multiple full stack projects and deployed live web apps.</li>
+          <li>Worked across APIs, frontend/backend logic, and AI integrations.</li>
+        </ul>
+        <div class="commit-date">2022 — Present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">education</div>
+        <div class="edu-block">
+          <h3>Intermediate — ICS (Pre-Engineering)</h3>
+          <p>Govt. Degree College, Karachi</p>
+          <div class="yr">Completed 2025</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">in progress</div>
+        <div class="badge-list">
+          <span class="badge"><span class="pulse"></span>Web Development</span>
+          <span class="badge"><span class="pulse"></span>Web3 & Metaverse Dev</span>
+          <span class="badge"><span class="pulse"></span>Robotics & AI Dev</span>
+          <span class="badge"><span class="pulse"></span>Data Science</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">contact</div>
+    <h2>Let's build something</h2>
+    <div class="contact-row">
+      <a href="mailto:arish.ent30@gmail.com">arish.ent30@gmail.com</a>
+      <a href="tel:03412072172">0341 2072172</a>
+      <a href="https://linkedin.com/in/arish-arsalan" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Arish Arsalan · rendered without a single API call</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: Doorbell Loop
+
+# This is the heartbeat. Not a schedule — an event. GitHub fires this
+# the moment a PR is opened, updated, or reopened. That's the whole
+# idea of Concept 7: the loop doesn't poll or wait on a timer, it
+# reacts.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write   # needed so the bot can comment on the PR
+
+jobs:
+  doorbell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install pytest
+
+      - name: Run the doorbell reaction
+        working-directory: project6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python doorbell_react.py
